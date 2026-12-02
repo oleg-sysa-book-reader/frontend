@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
     getPageContent,
@@ -28,7 +28,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
         y: number;
     } | null>(null);
 
-    const loadPage = async (
+    const loadPage = useCallback(async (
         pageNumber: number,
         useBookmark: boolean
     ) => {
@@ -49,14 +49,13 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
             setLoading(false);
             onLoadingChange(false);
         }
-    };
+    }, [bookId, onLoadingChange]);
 
     useEffect(() => {
-        loadPage(page, true);
-    }, [page]);
+        void loadPage(page, true);
+    }, [loadPage, page]);
 
     const handleNext = async () => {
-        debugger;
         if (hasNextPage) {
             await loadPage(page + 1, false);
             return;
@@ -155,7 +154,8 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
             await addWordToLearning(popup.word);
             setPopup(null);
         }
-        catch {
+        catch (error) {
+            console.error("Failed to add word to learning:", error);
         }
     };
 

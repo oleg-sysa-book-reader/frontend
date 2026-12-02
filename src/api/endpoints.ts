@@ -8,7 +8,7 @@ export const ENDPOINTS = {
     translation: (value: string, context: string) =>
         `${API_BASE}/translation?value=${encodeURIComponent(value)}&context=${encodeURIComponent(context)}`,
     sentenceTranslation: (text: string) =>
-        `${API_BASE}/translation/sentence-translation?value=${text}`,
+        `${API_BASE}/translation/sentence-translation?value=${encodeURIComponent(text)}`,
     register: () =>
         `${API_BASE}/auth/register`,
     login: () =>

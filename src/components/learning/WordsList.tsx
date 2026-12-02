@@ -11,6 +11,23 @@ import { Download, Upload, Trash } from "lucide-react";
 
 const DEFAULT_PAGE_NUMBER = 1;
 const DEFAULT_PAGE_SIZE = 10;
+const MAX_VISIBLE_PAGES = 5;
+
+function getVisiblePageNumbers(pageNumber: number, totalPages: number): number[] {
+    const startPage = Math.max(
+        1,
+        Math.min(
+            pageNumber - Math.floor(MAX_VISIBLE_PAGES / 2),
+            totalPages - MAX_VISIBLE_PAGES + 1
+        )
+    );
+    const endPage = Math.min(totalPages, startPage + MAX_VISIBLE_PAGES - 1);
+
+    return Array.from(
+        { length: endPage - startPage + 1 },
+        (_, index) => startPage + index
+    );
+}
 
 export default function WordsList() {
     const importNotification = useNotification<ImportNotification>(NOTIFICATION_TYPES.vocabularyImport);
@@ -29,30 +46,9 @@ export default function WordsList() {
             const response = await getUserVocabulary(pageNumber, pageSize);
 
             if (response.success) {
-                const res = response.data as unknown as {
-                    items?: Word[];
-                    data?: Word[];
-                    totalPages?: number;
-                    totalCount?: number;
-                };
-
-                const items = Array.isArray(res?.items)
-                    ? res.items
-                    : Array.isArray(res?.data)
-                        ? res.data
-                        : Array.isArray(response.data)
-                            ? (response.data as unknown as Word[])
-                            : [];
-
-                const totalCount = typeof res?.totalCount === "number" ? res.totalCount : items.length;
-                const calculatedTotalPages =
-                    typeof res?.totalPages === "number"
-                        ? res.totalPages
-                        : Math.ceil(totalCount / pageSize);
-
-                setWords(items);
+                setWords(response.data.items);
                 setSelectedWordIds([]);
-                setTotalPages(Math.max(1, calculatedTotalPages || 1));
+                setTotalPages(Math.max(1, response.data.totalPages));
             }
         } catch (error) {
             console.error(error);
@@ -97,24 +93,6 @@ export default function WordsList() {
                 ? currentSelectedIds.filter((id) => id !== wordId)
                 : [...currentSelectedIds, wordId]
         );
-    };
-
-    const getPageNumbers = () => {
-        const pages: number[] = [];
-        const maxVisiblePages = 5;
-        let startPage = Math.max(1, pageNumber - Math.floor(maxVisiblePages / 2));
-        let endPage = startPage + maxVisiblePages - 1;
-
-        if (endPage > totalPages) {
-            endPage = totalPages;
-            startPage = Math.max(1, endPage - maxVisiblePages + 1);
-        }
-
-        for (let currentPage = startPage; currentPage <= endPage; currentPage += 1) {
-            pages.push(currentPage);
-        }
-
-        return pages;
     };
 
     const handleExport = async () => {
@@ -253,7 +231,7 @@ export default function WordsList() {
                         ←
                     </button>
 
-                    {getPageNumbers().map((page) => (
+                    {getVisiblePageNumbers(pageNumber, totalPages).map((page) => (
                         <button
                             key={page}
                             className={page === pageNumber ? "active" : ""}

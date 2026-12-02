@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { getAllUserBooks } from "../../api/ApiClient";
 import type { BookModel } from "../../api/models/book";
 import { NOTIFICATION_TYPES, useNotification } from "../../hooks/useNotifications";
-import "./BooksPage.css"
-import AddBookModal from "./AddBookModal"
+import "./BooksPage.css";
+import AddBookModal from "./AddBookModal";
 import BookCard from "./BookCard";
 
 export default function BooksPage() {
