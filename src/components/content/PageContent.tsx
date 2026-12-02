@@ -107,21 +107,17 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
                     return;
                 }
 
-                const sentenceId =
-                    sentenceContainer.dataset.sentenceId;
-
                 const sentence =
                     sentenceContainer
                         .querySelector(".sentence-text")
                         ?.textContent
                         ?.trim();
 
-                if (!sentenceId || !sentence) {
+                if (!sentence) {
                     return;
                 }
 
                 const result = await getSentenceTranslation(
-                    sentenceId,
                     sentence
                 );
 

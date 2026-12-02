@@ -53,11 +53,10 @@ export async function getWordTranslation(
 }
 
 export async function getSentenceTranslation(
-    sentenceId: string,
     value: string
 ): Promise<ApiResponse<string>> {
     const response = await apiFetch(
-        ENDPOINTS.sentenceTranslation(sentenceId, value)
+        ENDPOINTS.sentenceTranslation(value)
     );
 
     if (!response.ok) {

@@ -7,8 +7,8 @@ export const ENDPOINTS = {
         `${API_BASE}/documentnode?bookId=${bookId}&pageNumber=${pageNumber}&useBookmark=${useBookmark}`,
     translation: (value: string) =>
         `${API_BASE}/translation?value=${value}`,
-    sentenceTranslation: (sentenceId: string, text: string) =>
-        `${API_BASE}/translation/sentence-translation?sentenceId=${sentenceId}&value=${text}`,
+    sentenceTranslation: (text: string) =>
+        `${API_BASE}/translation/sentence-translation?value=${text}`,
     register: () =>
         `${API_BASE}/auth/register`,
     login: () =>
