@@ -5,8 +5,8 @@ export const ENDPOINTS = {
 
     getPageContent: (bookId: number, pageNumber: number, useBookmark: boolean) =>
         `${API_BASE}/documentnode?bookId=${bookId}&pageNumber=${pageNumber}&useBookmark=${useBookmark}`,
-    translation: (value: string) =>
-        `${API_BASE}/translation?value=${value}`,
+    translation: (value: string, context: string) =>
+        `${API_BASE}/translation?value=${encodeURIComponent(value)}&context=${encodeURIComponent(context)}`,
     sentenceTranslation: (text: string) =>
         `${API_BASE}/translation/sentence-translation?value=${text}`,
     register: () =>

@@ -76,8 +76,17 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
 
         if (word) {
             const loadWordTranslation = async () => {
+                const sentenceContainer =
+                    word.closest<HTMLElement>(".sentence");
+                const context =
+                    sentenceContainer
+                        ?.querySelector(".sentence-text")
+                        ?.textContent
+                        ?.trim() || "";
+
                 const result = await getWordTranslation(
-                    word.textContent || ""
+                    word.textContent || "",
+                    context
                 );
 
                 const rect = word.getBoundingClientRect();

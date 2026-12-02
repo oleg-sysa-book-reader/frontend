@@ -39,10 +39,11 @@ export async function getPageContent(
 }
 
 export async function getWordTranslation(
-    value: string
+    value: string,
+    context: string
 ): Promise<ApiResponse<string>> {
     const response = await apiFetch(
-        ENDPOINTS.translation(value)
+        ENDPOINTS.translation(value, context)
     );
 
     if (!response.ok) {
