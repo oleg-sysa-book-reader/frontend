@@ -158,6 +158,17 @@ span[data-word-id]:hover {
     z-index: 9999;
 }
 
+.translation-options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.primary-translation {
+    color: #f97316;
+    font-weight: 700;
+}
+
 .translate-button {
     display: inline-flex;
     align-items: center;

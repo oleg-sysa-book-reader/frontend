@@ -46,7 +46,7 @@ export default function WordsList() {
             const response = await getUserVocabulary(pageNumber, pageSize);
 
             if (response.success) {
-                setWords(response.data.items);
+                setWords(response.data.data);
                 setSelectedWordIds([]);
                 setTotalPages(Math.max(1, response.data.totalPages));
             }

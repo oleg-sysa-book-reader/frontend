@@ -58,11 +58,13 @@ function NotificationsStream({ children }: { children: ReactNode }) {
                 const payload = getNotificationPayload(notification);
                 const type = getNotificationType(notification) ?? sourceEventType?.toLowerCase();
                 const handler = notificationHandlers.find(candidate =>
-                    candidate.eventTypes.some(eventType =>
-                        String(eventType).toLowerCase() === String(type).toLowerCase()
-                    )
+                    candidate.matches?.(payload)
                 )
-                    ?? notificationHandlers.find(candidate => candidate.matches?.(payload));
+                    ?? notificationHandlers.find(candidate =>
+                        candidate.eventTypes.some(eventType =>
+                            String(eventType).toLowerCase() === String(type).toLowerCase()
+                        )
+                    );
 
                 if (!handler) {
                     return;

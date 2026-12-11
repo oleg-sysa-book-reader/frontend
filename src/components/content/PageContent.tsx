@@ -22,7 +22,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
     const [loading, setLoading] = useState(false);
 
     const [popup, setPopup] = useState<{
-        text: string;
+        text: string | string[];
         word?: string;
         x: number;
         y: number;
@@ -206,7 +206,20 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
                     }}
                     onClick={(e) => e.stopPropagation()}
                 >
-                    <span>{popup.text}</span>
+                    {Array.isArray(popup.text) ? (
+                        <div className="translation-options">
+                            {popup.text.map((translation, index) => (
+                                <span
+                                    key={`${translation}-${index}`}
+                                    className={index === 0 ? "primary-translation" : undefined}
+                                >
+                                    {translation}
+                                </span>
+                            ))}
+                        </div>
+                    ) : (
+                        <span>{popup.text}</span>
+                    )}
 
                     {popup.word && (
                         <button
