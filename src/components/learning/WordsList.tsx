@@ -1,13 +1,13 @@
 import type { Word } from "../../api/models/word";
 import { useCallback, useEffect, useState } from "react";
-import { deleteWordFromVocabulary, exportUserVocabulary, getUserVocabulary, importUserVocabulary } from "../../api/ApiClient";
+import { exportUserVocabulary, getUserVocabulary, importUserVocabulary } from "../../api/ApiClient";
 import { NOTIFICATION_TYPES, useNotification } from "../../hooks/useNotifications";
 import {
     EXCEL_IMPORT_STATUS,
     type ImportNotification
 } from "../../notifications/handlers/vocabularyImportHandler";
 import "./WordsList.css";
-import { Download, Upload, Trash } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 
 const DEFAULT_PAGE_NUMBER = 1;
 const DEFAULT_PAGE_SIZE = 10;
@@ -39,15 +39,12 @@ export default function WordsList() {
     const [importFile, setImportFile] = useState<File | null>(null);
     const [isImporting, setIsImporting] = useState(false);
     const [isExporting, setIsExporting] = useState(false);
-    const [selectedWordIds, setSelectedWordIds] = useState<number[]>([]);
-
     const loadWords = useCallback(async () => {
         try {
             const response = await getUserVocabulary(pageNumber, pageSize);
 
             if (response.success) {
                 setWords(response.data.data);
-                setSelectedWordIds([]);
                 setTotalPages(Math.max(1, response.data.totalPages));
             }
         } catch (error) {
@@ -73,26 +70,6 @@ export default function WordsList() {
     const handlePageSizeChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
         setPageSize(Number(event.target.value));
         setPageNumber(DEFAULT_PAGE_NUMBER);
-    };
-
-    const allVisibleSelected = words.length > 0 && words.every((word) => selectedWordIds.includes(word.id));
-    const someVisibleSelected = words.some((word) => selectedWordIds.includes(word.id));
-
-    const handleToggleSelectAll = () => {
-        if (allVisibleSelected) {
-            setSelectedWordIds([]);
-            return;
-        }
-
-        setSelectedWordIds(words.map((word) => word.id));
-    };
-
-    const handleToggleWordSelection = (wordId: number) => {
-        setSelectedWordIds((currentSelectedIds) =>
-            currentSelectedIds.includes(wordId)
-                ? currentSelectedIds.filter((id) => id !== wordId)
-                : [...currentSelectedIds, wordId]
-        );
     };
 
     const handleExport = async () => {
@@ -140,37 +117,9 @@ export default function WordsList() {
         }
     };
 
-    const handleDeleteWord = async (wordId: number) => {
-        try {
-            const response = await deleteWordFromVocabulary(wordId);
-
-            if (response.success) {
-                if (words.length === 1 && pageNumber > 1) {
-                    setPageNumber((currentPage) => currentPage - 1);
-                    return;
-                }
-
-                await loadWords();
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
     return (
-        <div>
+        <div className="words-list">
             <div className="words-toolbar">
-                <div className="bulk-actions" aria-label="Bulk actions">
-                    {selectedWordIds.length > 0 && (
-                        <>
-                            <span className="bulk-actions-count">Selected: {selectedWordIds.length}</span>
-                            <button type="button" title="Delete selected">
-                                <Trash size={18} />
-                            </button>
-                        </>
-                    )}
-                </div>
-
                 <div className="words-toolbar-group">
                     <button title="Import" onClick={handleImportOpen}>
                         <Upload size={18} />
@@ -182,42 +131,20 @@ export default function WordsList() {
                 </div>
             </div>
             <div className="words-grid">
-                <div className="grid-header grid-header-checkbox">
-                    <input
-                        type="checkbox"
-                        aria-label="Select all words on page"
-                        checked={allVisibleSelected}
-                        ref={(element) => {
-                            if (element) {
-                                element.indeterminate = !allVisibleSelected && someVisibleSelected;
-                            }
-                        }}
-                        onChange={handleToggleSelectAll}
-                    />
-                </div>
                 <div className="grid-header">Word</div>
                 <div className="grid-header">Translation</div>
                 <div className="grid-header">Example</div>
-                <div className="grid-header">Actions</div>
+                <div className="grid-header">Example translation</div>
 
                 {words.map((word, index) => (
-                    <div className={`word-row ${index % 2 === 0 ? "even" : "odd"}`} key={word.id}>
-                        <div className="grid-cell-checkbox">
-                            <input
-                                type="checkbox"
-                                aria-label={`Select word ${word.sourceValue}`}
-                                checked={selectedWordIds.includes(word.id)}
-                                onChange={() => handleToggleWordSelection(word.id)}
-                            />
-                        </div>
-                        <div>{word.sourceValue}</div>
+                    <div
+                        className={`word-row ${index % 2 === 0 ? "even" : "odd"}`}
+                        key={`${word.source}-${word.translation}-${word.example}`}
+                    >
+                        <div>{word.source}</div>
                         <div>{word.translation}</div>
                         <div>{word.example}</div>
-                        <div className="actions">
-                            <button type="button" title="Delete word" onClick={() => void handleDeleteWord(word.id)}>
-                                <Trash size={14} />
-                            </button>
-                        </div>
+                        <div>{word.exampleTranslation}</div>
                     </div>
                 ))}
             </div>

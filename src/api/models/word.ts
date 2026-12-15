@@ -1,8 +1,6 @@
 export interface Word {
-    id: number;
-    translationId: number;
-    userId: number;
-    sourceValue: string;
+    source: string;
     translation: string;
     example: string;
+    exampleTranslation: string;
 }
