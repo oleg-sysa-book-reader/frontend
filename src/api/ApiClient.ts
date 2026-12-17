@@ -1,6 +1,11 @@
 ﻿import { ENDPOINTS } from "./endpoints";
 import type { BookModel } from "./models/book";
-import type { Word } from "./models/word";
+import type {
+    LearningModeResponse,
+    UserVocabularyWordDto,
+    Word,
+    WordLearningDetails
+} from "./models/word";
 import type { PagedResult } from "./models/paged-result";
 import type { PageContent } from "./models/page-content";
 import type { ApiResponse } from "./models/http";
@@ -137,6 +142,45 @@ export async function getUserVocabulary(
 
     if (!response.ok) {
         throw new Error("Failed to load user vocabulary");
+    }
+
+    const result: ApiResponse<PagedResult<UserVocabularyWordDto>> = await response.json();
+
+    return {
+        ...result,
+        data: {
+            ...result.data,
+            data: result.data.data.map(({ id, ...word }) => ({
+                ...word,
+                learningId: id
+            }))
+        }
+    };
+}
+
+export async function getWordLearningDetails(
+    learningId: number
+): Promise<ApiResponse<WordLearningDetails>> {
+    const response = await apiFetch(
+        ENDPOINTS.getWordLearningDetails(learningId)
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to load word learning details");
+    }
+
+    return await response.json();
+}
+
+export async function getLearningModeWord(
+    index: number
+): Promise<ApiResponse<LearningModeResponse>> {
+    const response = await apiFetch(
+        ENDPOINTS.getLearningModeWord(index)
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to load learning mode word");
     }
 
     return await response.json();

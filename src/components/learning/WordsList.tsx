@@ -1,6 +1,7 @@
 import type { Word } from "../../api/models/word";
 import { useCallback, useEffect, useState } from "react";
 import { exportUserVocabulary, getUserVocabulary, importUserVocabulary } from "../../api/ApiClient";
+import { Link } from "react-router-dom";
 import { NOTIFICATION_TYPES, useNotification } from "../../hooks/useNotifications";
 import {
     EXCEL_IMPORT_STATUS,
@@ -137,15 +138,17 @@ export default function WordsList() {
                 <div className="grid-header">Example translation</div>
 
                 {words.map((word, index) => (
-                    <div
+                    <Link
+                        to={`/dashboard/words/${word.learningId}`}
                         className={`word-row ${index % 2 === 0 ? "even" : "odd"}`}
-                        key={`${word.source}-${word.translation}-${word.example}`}
+                        key={word.learningId}
+                        data-learning-id={word.learningId}
                     >
                         <div>{word.source}</div>
                         <div>{word.translation}</div>
                         <div>{word.example}</div>
                         <div>{word.exampleTranslation}</div>
-                    </div>
+                    </Link>
                 ))}
             </div>
             <div className="pagination">

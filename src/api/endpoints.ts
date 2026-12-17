@@ -28,6 +28,10 @@ export const ENDPOINTS = {
         `${API_BASE}/Learning`,
     getUserVocabulary: (pageNumber: number, pageSize: number) =>
         `${API_BASE}/Learning?pageNumber=${pageNumber}&pageSize=${pageSize}`,
+    getWordLearningDetails: (learningId: number) =>
+        `${API_BASE}/Learning/learning-word?learningId=${learningId}`,
+    getLearningModeWord: (index: number) =>
+        `${API_BASE}/Learning/learning-mode?index=${index}`,
     exportUserVocabulary: () =>
         `${API_BASE}/Learning/export`,
     importUserVocabulary: () =>

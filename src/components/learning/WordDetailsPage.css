@@ -1,0 +1,102 @@
+.word-details {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    color: #24485c;
+}
+
+.word-details-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #31576b;
+    text-decoration: none;
+}
+
+.word-details-back:hover {
+    text-decoration: underline;
+}
+
+.word-details-title {
+    margin: 0 0 20px;
+    font-size: 30px;
+}
+
+.word-meanings {
+    display: grid;
+    gap: 16px;
+}
+
+.word-meaning {
+    padding: 20px;
+    border: 1px solid #cfe3ef;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.word-meaning h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.word-part-of-speech {
+    margin: 8px 0 0;
+    color: #58788a;
+    font-style: italic;
+}
+
+.word-detail-section {
+    margin-top: 20px;
+}
+
+.word-detail-section h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.word-detail-section ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.word-detail-section li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #f4faff;
+}
+
+.word-details-message {
+    color: #31576b;
+}
+
+.word-details-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.word-details-pagination button {
+    padding: 8px 14px;
+    border: 1px solid #cfe3ef;
+    border-radius: 6px;
+    background: #fff;
+    color: #31576b;
+    cursor: pointer;
+}
+
+.word-details-pagination button:hover:not(:disabled) {
+    background: #f4faff;
+}
+
+.word-details-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

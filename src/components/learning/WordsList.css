@@ -26,7 +26,11 @@
 }
 
 .word-row {
-    display: contents;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr 2fr 2fr;
+    color: inherit;
+    text-decoration: none;
 }
 
 .word-row>div {
@@ -46,6 +50,12 @@
 /* Hover */
 .word-row:hover>div {
     background: #dceef9;
+}
+
+.word-row:focus-visible {
+    outline: 2px solid #347da4;
+    outline-offset: -2px;
+    z-index: 1;
 }
 
 
