@@ -19,12 +19,14 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
     const [isLoading, setIsLoading] = useState(true);
     const [wordIndex, setWordIndex] = useState(0);
     const [wordCount, setWordCount] = useState<number | null>(null);
+    const [pronunciationError, setPronunciationError] = useState<string | null>(null);
 
     useEffect(() => {
         let isCurrent = true;
         setDetails(null);
         setError(null);
         setIsLoading(true);
+        setPronunciationError(null);
 
         const request = learningMode && learningId === null
             ? getLearningModeWord(wordIndex)
@@ -75,8 +77,28 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
 
         return () => {
             isCurrent = false;
+            if (learningMode && "speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
         };
     }, [learningId, learningMode, wordIndex]);
+
+    const handlePronunciation = () => {
+        if (!details || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+            setPronunciationError("Speech synthesis is not supported by this browser.");
+            return;
+        }
+
+        setPronunciationError(null);
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(details.source);
+        utterance.lang = "en-US";
+        utterance.onerror = () => {
+            setPronunciationError("Failed to pronounce this word.");
+        };
+        window.speechSynthesis.speak(utterance);
+    };
 
     return (
         <section className="word-details">
@@ -91,7 +113,22 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
 
             {details && (
                 <>
-                    <h1 className="word-details-title">{details.source}</h1>
+                    <div className="word-details-heading">
+                        <h1 className="word-details-title">{details.source}</h1>
+                        {learningMode && (
+                            <button
+                                type="button"
+                                className="word-details-pronunciation"
+                                onClick={handlePronunciation}
+                                aria-label={`Pronounce ${details.source}`}
+                            >
+                                Pronounce
+                            </button>
+                        )}
+                    </div>
+                    {pronunciationError && (
+                        <p className="word-details-message" role="alert">{pronunciationError}</p>
+                    )}
                     {details.meanings.length === 0 ? (
                         <p className="word-details-message">No meanings found.</p>
                     ) : (
