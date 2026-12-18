@@ -1,13 +1,15 @@
 export const NOTIFICATION_TYPES = {
     bookNotification: "book.notification",
     bookStatus: "book.status",
-    vocabularyImport: "vocabulary.import"
+    vocabularyImport: "vocabulary.import",
+    learningDataGeneration: "learning.data.generation"
 } as const;
 
 export const BACKEND_EVENT_TYPES = {
     bookNotification: 1,
     bookProcessing: 2,
-    excelImportNotification: 3
+    learningDataGenerationNotification: 3,
+    aiImportWordsNotification: 6
 } as const;
 
 export interface NotificationHandler<TState = unknown> {

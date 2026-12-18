@@ -297,3 +297,22 @@
     opacity: 0.6;
     cursor: default;
 }
+
+.import-modal-form input[type="text"] {
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #cfe3ef;
+    border-radius: 6px;
+    color: #31576b;
+}
+
+.import-modal-form input[type="text"]:focus {
+    outline: none;
+    border-color: #8fc4dc;
+}
+
+.import-modal-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 14px;
+}

@@ -102,75 +102,77 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
 
     return (
         <section className="word-details">
-            <Link className="word-details-back" to="/dashboard/words">
-                &larr; Back to words
-            </Link>
+            <div className="word-details-content">
+                <Link className="word-details-back" to="/dashboard/words">
+                    &larr; Back to words
+                </Link>
 
-            {error && <p className="word-details-message" role="alert">{error}</p>}
-            {!error && isLoading && (
-                <p className="word-details-message" role="status">Loading word details...</p>
-            )}
+                {error && <p className="word-details-message" role="alert">{error}</p>}
+                {!error && isLoading && (
+                    <p className="word-details-message" role="status">Loading word details...</p>
+                )}
 
-            {details && (
-                <>
-                    <div className="word-details-heading">
-                        <h1 className="word-details-title">{details.source}</h1>
-                        {learningMode && (
-                            <button
-                                type="button"
-                                className="word-details-pronunciation"
-                                onClick={handlePronunciation}
-                                aria-label={`Pronounce ${details.source}`}
-                            >
-                                Pronounce
-                            </button>
-                        )}
-                    </div>
-                    {pronunciationError && (
-                        <p className="word-details-message" role="alert">{pronunciationError}</p>
-                    )}
-                    {details.meanings.length === 0 ? (
-                        <p className="word-details-message">No meanings found.</p>
-                    ) : (
-                        <div className="word-meanings">
-                            {details.meanings.map((meaning) => (
-                                <article className="word-meaning" key={meaning.id}>
-                                    <h2>{meaning.wordTranslation}</h2>
-                                    <p className="word-part-of-speech">{meaning.partOfSpeech}</p>
-
-                                    {meaning.examples.length > 0 && (
-                                        <section className="word-detail-section">
-                                            <h3>Examples</h3>
-                                            <ul>
-                                                {meaning.examples.map((example) => (
-                                                    <li key={example.id}>
-                                                        <span>{example.source}</span>
-                                                        <span>{example.translation}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </section>
-                                    )}
-
-                                    {meaning.synonyms.length > 0 && (
-                                        <section className="word-detail-section">
-                                            <h3>Synonyms</h3>
-                                            <ul>
-                                                {meaning.synonyms.map((synonym) => (
-                                                    <li key={synonym.id}>
-                                                        <span>{synonym.source}</span>
-                                                        <span>{synonym.synonymTranslation}</span>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </section>
-                                    )}
-                                </article>
-                            ))}
+                {details && (
+                    <>
+                        <div className="word-details-heading">
+                            <h1 className="word-details-title">{details.source}</h1>
+                            {learningMode && (
+                                <button
+                                    type="button"
+                                    className="word-details-pronunciation"
+                                    onClick={handlePronunciation}
+                                    aria-label={`Pronounce ${details.source}`}
+                                >
+                                    Pronounce
+                                </button>
+                            )}
                         </div>
-                    )}
-                </>
-            )}
+                        {pronunciationError && (
+                            <p className="word-details-message" role="alert">{pronunciationError}</p>
+                        )}
+                        {details.meanings.length === 0 ? (
+                            <p className="word-details-message">No meanings found.</p>
+                        ) : (
+                            <div className="word-meanings">
+                                {details.meanings.map((meaning) => (
+                                    <article className="word-meaning" key={meaning.id}>
+                                        <h2>{meaning.wordTranslation}</h2>
+                                        <p className="word-part-of-speech">{meaning.partOfSpeech}</p>
+
+                                        {meaning.examples.length > 0 && (
+                                            <section className="word-detail-section">
+                                                <h3>Examples</h3>
+                                                <ul>
+                                                    {meaning.examples.map((example) => (
+                                                        <li key={example.id}>
+                                                            <span>{example.source}</span>
+                                                            <span>{example.translation}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </section>
+                                        )}
+
+                                        {meaning.synonyms.length > 0 && (
+                                            <section className="word-detail-section">
+                                                <h3>Synonyms</h3>
+                                                <ul>
+                                                    {meaning.synonyms.map((synonym) => (
+                                                        <li key={synonym.id}>
+                                                            <span>{synonym.source}</span>
+                                                            <span>{synonym.synonymTranslation}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </section>
+                                        )}
+                                    </article>
+                                ))}
+                            </div>
+                        )}
+                    </>
+                )}
+            </div>
 
             {learningMode && (
                 <nav className="word-details-pagination" aria-label="Learning mode pagination">

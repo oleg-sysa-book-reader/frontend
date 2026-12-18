@@ -24,8 +24,12 @@ export const ENDPOINTS = {
         `${NOTIFY_BASE}/api/notifications/stream/`,
     deleteBook: (id: number) =>
         `${API_BASE}/book?bookId=${id}`,
-    learnWord: () =>
+    AddExistingToLearning: () =>
         `${API_BASE}/Learning`,
+    AddNewToLearning: () =>
+        `${API_BASE}/Learning/AddNewToLearning`,
+    getLearningDataGenerationStatus: (correlationId: string) =>
+        `${API_BASE}/Learning/GetLearningDataGenerationStatus?correlationValue=${encodeURIComponent(correlationId)}`,
     getUserVocabulary: (pageNumber: number, pageSize: number) =>
         `${API_BASE}/Learning?pageNumber=${pageNumber}&pageSize=${pageSize}`,
     getWordLearningDetails: (learningId: number) =>

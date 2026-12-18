@@ -3,6 +3,7 @@ import { ENDPOINTS } from "../api/endpoints";
 import { bookNotificationHandler } from "../notifications/handlers/bookNotificationHandler";
 import { bookStatusHandler } from "../notifications/handlers/bookStatusHandler";
 import { vocabularyImportHandler } from "../notifications/handlers/vocabularyImportHandler";
+import { learningDataGenerationHandler } from "../notifications/handlers/learningDataGenerationHandler";
 import { NOTIFICATION_TYPES, type NotificationHandler } from "../notifications/types";
 
 export { NOTIFICATION_TYPES };
@@ -10,7 +11,8 @@ export { NOTIFICATION_TYPES };
 const notificationHandlers: NotificationHandler[] = [
     bookNotificationHandler,
     bookStatusHandler,
-    vocabularyImportHandler
+    vocabularyImportHandler,
+    learningDataGenerationHandler
 ];
 
 type NotificationState = Record<string, unknown>;
@@ -29,6 +31,7 @@ function getNotificationType(notification: Record<string, unknown>): string | nu
     const typeEntry = Object.entries(notification).find(([key]) =>
         ["type", "eventtype"].includes(key.replace(/[^a-zA-Z0-9]/g, "").toLowerCase())
     );
+
     if (typeof typeEntry?.[1] === "number") {
         return typeEntry[1];
     }

@@ -9,6 +9,19 @@ import type {
 import type { PagedResult } from "./models/paged-result";
 import type { PageContent } from "./models/page-content";
 import type { ApiResponse } from "./models/http";
+import type { LearningDataGenerationStatus } from "./models/learning-data-generation";
+import {
+    clearLearningDataGenerationCorrelationId,
+    notifyLearningDataGenerationFailed,
+    notifyLearningDataGenerationRequested,
+    saveLearningDataGenerationCorrelationId
+} from "./learningDataGeneration";
+import {
+    clearExcelImportCorrelationId,
+    notifyExcelImportFailed,
+    notifyExcelImportRequested,
+    saveExcelImportCorrelationId
+} from "./excelImport";
 
 async function apiFetch(
     url: string,
@@ -116,7 +129,39 @@ export async function uploadBook(file: File, title: string, author: string) {
 }
 
 export const addWordToLearning = async (value: string) => {
-    const response = await apiFetch(ENDPOINTS.learnWord(), {
+    clearLearningDataGenerationCorrelationId();
+    notifyLearningDataGenerationRequested();
+
+    let response: Response;
+    try {
+        response = await apiFetch(ENDPOINTS.AddExistingToLearning(), {
+            headers: {
+                "Content-Type": "application/json"
+            },
+            method: "POST",
+            body: JSON.stringify(value),
+            credentials: "include"
+        });
+    } catch (error) {
+        notifyLearningDataGenerationFailed();
+        throw error;
+    }
+
+    if (!response.ok) {
+        notifyLearningDataGenerationFailed();
+        throw new Error("Failed to add word to learning");
+    }
+
+    const correlationId = response.headers.get("X-Correlation-ID");
+    if (correlationId) {
+        saveLearningDataGenerationCorrelationId(correlationId);
+    }
+
+    return response.json();
+};
+
+export const addNewWordToLearning = async (value: string) => {
+    const response = await apiFetch(ENDPOINTS.AddNewToLearning(), {
         headers: {
             "Content-Type": "application/json"
         },
@@ -126,11 +171,25 @@ export const addWordToLearning = async (value: string) => {
     });
 
     if (!response.ok) {
-        throw new Error("Failed to add word to learning");
+        throw new Error("Failed to add new word to learning");
     }
 
     return response.json();
 };
+
+export async function getLearningDataGenerationStatus(
+    correlationId: string
+): Promise<ApiResponse<LearningDataGenerationStatus>> {
+    const response = await apiFetch(
+        ENDPOINTS.getLearningDataGenerationStatus(correlationId)
+    );
+
+    if (!response.ok) {
+        throw new Error("Failed to load learning data generation status");
+    }
+
+    return await response.json();
+}
 
 export async function getUserVocabulary(
     pageNumber: number = 1,
@@ -214,14 +273,34 @@ export async function importUserVocabulary(file: File): Promise<void> {
     const formData = new FormData();
     formData.append("file", file);
 
-    const response = await apiFetch(ENDPOINTS.importUserVocabulary(), {
-        method: "POST",
-        body: formData
-    });
+    clearExcelImportCorrelationId();
+    notifyExcelImportRequested();
+
+    let response: Response;
+    try {
+        response = await apiFetch(ENDPOINTS.importUserVocabulary(), {
+            method: "POST",
+            body: formData
+        });
+    } catch (error) {
+        notifyExcelImportFailed();
+        throw error;
+    }
 
     if (!response.ok) {
+        clearExcelImportCorrelationId();
+        notifyExcelImportFailed();
         throw new Error("Failed to import vocabulary");
     }
+
+    const correlationId = response.headers.get("X-Correlation-ID");
+    if (!correlationId) {
+        clearExcelImportCorrelationId();
+        notifyExcelImportFailed();
+        throw new Error("Failed to get import correlation ID");
+    }
+
+    saveExcelImportCorrelationId(correlationId);
 }
 
 export async function deleteWordFromVocabulary(wordId: number): Promise<ApiResponse<boolean>> {

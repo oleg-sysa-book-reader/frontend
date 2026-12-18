@@ -1,0 +1,29 @@
+.learning-data-generation-status {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #fff;
+    color: #31576b;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.learning-data-generation-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cfe3ef;
+    border-top-color: #5ba6cc;
+    border-radius: 50%;
+    animation: learning-data-generation-spin 0.8s linear infinite;
+}
+
+@keyframes learning-data-generation-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

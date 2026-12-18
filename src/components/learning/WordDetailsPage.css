@@ -1,8 +1,15 @@
 .word-details {
     height: 100%;
     min-height: 0;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
     color: #24485c;
+}
+
+.word-details-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .word-details-back {
@@ -101,6 +108,9 @@
     justify-content: center;
     gap: 16px;
     margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #cfe3ef;
+    flex-shrink: 0;
 }
 
 .word-details-pagination button {

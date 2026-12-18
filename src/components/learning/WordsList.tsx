@@ -1,6 +1,11 @@
 import type { Word } from "../../api/models/word";
 import { useCallback, useEffect, useState } from "react";
-import { exportUserVocabulary, getUserVocabulary, importUserVocabulary } from "../../api/ApiClient";
+import {
+    addNewWordToLearning,
+    exportUserVocabulary,
+    getUserVocabulary,
+    importUserVocabulary
+} from "../../api/ApiClient";
 import { Link } from "react-router-dom";
 import { NOTIFICATION_TYPES, useNotification } from "../../hooks/useNotifications";
 import {
@@ -8,7 +13,7 @@ import {
     type ImportNotification
 } from "../../notifications/handlers/vocabularyImportHandler";
 import "./WordsList.css";
-import { Download, Upload } from "lucide-react";
+import { Download, Plus, Upload } from "lucide-react";
 
 const DEFAULT_PAGE_NUMBER = 1;
 const DEFAULT_PAGE_SIZE = 10;
@@ -40,6 +45,10 @@ export default function WordsList() {
     const [importFile, setImportFile] = useState<File | null>(null);
     const [isImporting, setIsImporting] = useState(false);
     const [isExporting, setIsExporting] = useState(false);
+    const [isAddWordOpen, setIsAddWordOpen] = useState(false);
+    const [wordToAdd, setWordToAdd] = useState("");
+    const [isAddingWord, setIsAddingWord] = useState(false);
+    const [addWordError, setAddWordError] = useState<string | null>(null);
     const loadWords = useCallback(async () => {
         try {
             const response = await getUserVocabulary(pageNumber, pageSize);
@@ -118,10 +127,55 @@ export default function WordsList() {
         }
     };
 
+    const handleAddWordOpen = () => {
+        setIsAddWordOpen(true);
+        setWordToAdd("");
+        setAddWordError(null);
+    };
+
+    const handleAddWordClose = () => {
+        if (isAddingWord) {
+            return;
+        }
+
+        setIsAddWordOpen(false);
+        setWordToAdd("");
+        setAddWordError(null);
+    };
+
+    const handleAddWordSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        const value = wordToAdd.trim();
+
+        if (!value) {
+            setAddWordError("Enter a word.");
+            return;
+        }
+
+        try {
+            setIsAddingWord(true);
+            setAddWordError(null);
+            await addNewWordToLearning(value);
+            setIsAddWordOpen(false);
+            setWordToAdd("");
+            await loadWords();
+        } catch (error) {
+            setAddWordError(
+                error instanceof Error ? error.message : "Failed to add word."
+            );
+        } finally {
+            setIsAddingWord(false);
+        }
+    };
+
     return (
         <div className="words-list">
             <div className="words-toolbar">
                 <div className="words-toolbar-group">
+                    <button title="Add word" onClick={handleAddWordOpen}>
+                        <Plus size={18} />
+                    </button>
+
                     <button title="Import" onClick={handleImportOpen}>
                         <Upload size={18} />
                     </button>
@@ -213,6 +267,51 @@ export default function WordsList() {
                                 </button>
                                 <button type="submit" disabled={!importFile || isImporting}>
                                     {isImporting ? "Sending..." : "Send"}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
+
+            {isAddWordOpen && (
+                <div className="import-modal-overlay" onClick={handleAddWordClose}>
+                    <div className="import-modal" onClick={(event) => event.stopPropagation()}>
+                        <div className="import-modal-header">
+                            <h3>Add word to learning</h3>
+                            <button
+                                type="button"
+                                className="import-modal-close"
+                                onClick={handleAddWordClose}
+                            >
+                                ×
+                            </button>
+                        </div>
+
+                        <form onSubmit={handleAddWordSubmit} className="import-modal-form">
+                            <label htmlFor="wordToAdd">Word</label>
+                            <input
+                                id="wordToAdd"
+                                type="text"
+                                value={wordToAdd}
+                                onChange={(event) => setWordToAdd(event.target.value)}
+                                autoFocus
+                            />
+
+                            {addWordError && (
+                                <p className="import-modal-error" role="alert">{addWordError}</p>
+                            )}
+
+                            <div className="import-modal-actions">
+                                <button
+                                    type="button"
+                                    onClick={handleAddWordClose}
+                                    disabled={isAddingWord}
+                                >
+                                    Cancel
+                                </button>
+                                <button type="submit" disabled={!wordToAdd.trim() || isAddingWord}>
+                                    {isAddingWord ? "Adding..." : "Add"}
                                 </button>
                             </div>
                         </form>

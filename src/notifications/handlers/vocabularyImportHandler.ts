@@ -18,7 +18,7 @@ export const EXCEL_IMPORT_STATUS = {
 
 export const vocabularyImportHandler: NotificationHandler<ImportNotification> = {
     type: NOTIFICATION_TYPES.vocabularyImport,
-    eventTypes: [BACKEND_EVENT_TYPES.excelImportNotification],
+    eventTypes: [BACKEND_EVENT_TYPES.aiImportWordsNotification],
     handle: payload => {
         const userId = getField(payload, ["UserId"]);
         const status = getField(payload, ["Status"]);
