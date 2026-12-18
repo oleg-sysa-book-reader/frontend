@@ -8,19 +8,19 @@
     gap: 12px;
     max-width: min(360px, calc(100vw - 32px));
     padding: 12px 14px;
-    border: 1px solid #34d399;
-    border-radius: 8px;
-    background: #a7f3d0;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
-    color: #064e3b;
+    border: 1px solid #b7d9cd;
+    border-radius: 16px;
+    background: #eaf7f2;
+    box-shadow: 0 10px 30px rgba(77, 117, 103, 0.14);
+    color: #3f6859;
     font-size: 14px;
     animation: excel-import-toast-enter 180ms ease-out both;
 }
 
 .excel-import-toast-error {
-    border-color: #ef4444;
-    background: #fecaca;
-    color: #7f1d1d;
+    border-color: #edc2c2;
+    background: #fff0f0;
+    color: #9a5555;
 }
 
 .excel-import-toast-leaving {

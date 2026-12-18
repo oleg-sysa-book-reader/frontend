@@ -1,22 +1,56 @@
+.books-page {
+    position: relative;
+    min-height: 100%;
+    padding: 10px;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 92% 8%, rgba(243, 119, 50, 0.16), transparent 28%),
+        radial-gradient(circle at 6% 92%, rgba(55, 157, 207, 0.15), transparent 32%),
+        linear-gradient(145deg, rgba(240, 250, 255, 0.72), rgba(255, 248, 239, 0.76));
+}
+
 .books-page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
 
     margin-bottom: 30px;
+    padding: 24px 26px;
+    border: 1px solid rgba(47, 145, 194, 0.16);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 14px 34px rgba(47, 121, 158, 0.11);
+    backdrop-filter: blur(12px);
 }
 
 .books-page-header h1 {
+    margin: 5px 0 6px;
+    color: #204b62;
+    font-size: 34px;
+    letter-spacing: -0.04em;
+}
+
+.books-page-header p {
     margin: 0;
+    color: #5f7885;
+    font-size: 15px;
+}
+
+.books-page-eyebrow {
+    color: #ef7438;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .add-book-button {
     padding: 10px 18px;
 
     border: none;
-    border-radius: 8px;
+    border-radius: 999px;
 
-    background: #2563eb;
+    background: linear-gradient(135deg, #ef7036, #ff9d58);
     color: white;
 
     font-size: 15px;
@@ -24,11 +58,12 @@
 
     cursor: pointer;
 
-    transition: background-color 0.2s, transform 0.1s;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .add-book-button:hover {
-    background: #1d4ed8;
+    background: linear-gradient(135deg, #df5b28, #f58c49);
+    box-shadow: 0 12px 28px rgba(229, 105, 50, 0.32);
 }
 
 .add-book-button:active {
@@ -40,7 +75,7 @@
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 24px;
 
-    padding: 30px 0;
+    padding: 10px 0 30px;
 }
 
 .book-card {
@@ -49,20 +84,24 @@
 
     padding: 22px;
 
-    background: aquamarine;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 14px;
+    background:
+        linear-gradient(135deg, rgba(232, 248, 255, 0.94), rgba(255, 255, 255, 0.9)),
+        #fff;
+    border: 1px solid rgba(47, 145, 194, 0.18);
+    border-radius: 20px;
     cursor: pointer;
     backdrop-filter: blur(10px);
 
     transition:
         transform 0.3s ease,
-        background 0.4s ease,
-        border-color 0.2s ease;
+        background 0.3s ease,
+        border-color 0.25s ease,
+        box-shadow 0.3s ease;
 }
 
 .book-card:hover {
     transform: translateY(-4px);
-    background: aqua;
-    border-color: rgba(255, 255, 255, 0.2);
+    background: #fff;
+    border-color: rgba(47, 145, 194, 0.34);
+    box-shadow: 0 16px 34px rgba(47, 121, 158, 0.16);
 }

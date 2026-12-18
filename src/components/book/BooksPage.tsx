@@ -29,7 +29,11 @@ export default function BooksPage() {
     return (
         <div className="books-page">
             <div className="books-page-header">
-                <h1>Books Page</h1>
+                <div>
+                    <span className="books-page-eyebrow">Your library</span>
+                    <h1>My books</h1>
+                    <p>Pick a book and continue your learning journey.</p>
+                </div>
 
                 <button
                     className="add-book-button"

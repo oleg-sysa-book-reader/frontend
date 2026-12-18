@@ -17,7 +17,7 @@ export default function ContentContainer() {
                     to="/dashboard"
                     end
                     className={({ isActive }) =>
-                        `sidebar-item ${isActive ? "active" : ""}`
+                        `reader-back-link ${isActive ? "active" : ""}`
                     }
                 >
                     ← Back

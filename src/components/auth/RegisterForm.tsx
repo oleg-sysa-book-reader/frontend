@@ -119,7 +119,7 @@ export default function RegisterForm({ onClose }: RegisterFormProps) {
                 <option value="fr">French</option>
                 <option value="es">Spanish</option>
                 <option value="pl">Polish</option>
-                <option value="ru">Polish</option>
+                <option value="ru">Russian</option>
             </select>
 
             <select

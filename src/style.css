@@ -9,8 +9,10 @@ body,
 }
 
 body {
-    font-family: "Inter", sans-serif;
-    /* overflow: hidden; */
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #edf5f2;
+    color: #304b43;
+    -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -18,4 +20,24 @@ input,
 textarea,
 select {
     font-family: inherit;
+}
+
+button,
+a,
+input,
+select {
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(95, 143, 123, 0.24);
+    outline-offset: 2px;
 }

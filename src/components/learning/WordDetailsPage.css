@@ -3,7 +3,7 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    color: #24485c;
+    color: #304b43;
 }
 
 .word-details-content {
@@ -37,8 +37,8 @@
 
 .word-details-pronunciation {
     padding: 8px 14px;
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
     background: #fff;
     color: #31576b;
     cursor: pointer;
@@ -55,9 +55,10 @@
 
 .word-meaning {
     padding: 20px;
-    border: 1px solid #cfe3ef;
-    border-radius: 10px;
-    background: #fff;
+    border: 1px solid rgba(95, 143, 123, 0.16);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 26px rgba(77, 117, 103, 0.08);
 }
 
 .word-meaning h2 {
@@ -95,7 +96,7 @@
     gap: 8px 20px;
     padding: 10px 12px;
     border-radius: 6px;
-    background: #f4faff;
+    background: #edf7f3;
 }
 
 .word-details-message {
@@ -109,14 +110,14 @@
     gap: 16px;
     margin-top: 24px;
     padding-top: 16px;
-    border-top: 1px solid #cfe3ef;
+    border-top: 1px solid rgba(95, 143, 123, 0.16);
     flex-shrink: 0;
 }
 
 .word-details-pagination button {
     padding: 8px 14px;
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
     background: #fff;
     color: #31576b;
     cursor: pointer;

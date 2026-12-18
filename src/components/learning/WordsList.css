@@ -9,8 +9,8 @@
     display: grid;
     grid-template-columns: 1fr 1fr 2fr 2fr;
     width: 100%;
-    border: 1px solid #cfe3ef;
-    border-radius: 10px;
+    border: 1px solid rgba(95, 143, 123, 0.17);
+    border-radius: 16px;
     overflow-y: auto;
     flex: 1;
     min-height: 0;
@@ -20,9 +20,9 @@
 .grid-header {
     padding: 14px 16px;
     font-weight: 600;
-    color: #24485c;
-    background: #e6f2fa;
-    border-bottom: 1px solid #c9e1ef;
+    color: #45645a;
+    background: #edf7f3;
+    border-bottom: 1px solid rgba(95, 143, 123, 0.14);
 }
 
 .word-row {
@@ -40,16 +40,16 @@
 
 /* Alternating rows */
 .word-row.odd>div {
-    background: #f4faff;
+    background: rgba(255, 255, 255, 0.8);
 }
 
 .word-row.even>div {
-    background: #e8f3fb;
+    background: rgba(238, 247, 243, 0.72);
 }
 
 /* Hover */
 .word-row:hover>div {
-    background: #dceef9;
+    background: #e3f2ec;
 }
 
 .word-row:focus-visible {
@@ -68,8 +68,8 @@
 
 .actions button {
     padding: 6px 10px;
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
     background: white;
     color: #31576b;
     cursor: pointer;
@@ -118,19 +118,20 @@
     width: 38px;
     height: 38px;
 
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 12px;
     background: white;
 
     color: #31576b;
     cursor: pointer;
 
-    transition: background 0.15s, border-color 0.15s;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .words-toolbar button:hover {
-    background: #e6f2fa;
-    border-color: #a9cddd;
+    background: #edf7f3;
+    border-color: #90b5a7;
+    transform: translateY(-1px);
 }
 
 .grid-header-checkbox,
@@ -169,8 +170,8 @@
     height: 36px;
     padding: 0 30px 0 10px;
 
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
 
     background: white;
     color: #31576b;
@@ -180,7 +181,7 @@
 
 .page-size select:focus {
     outline: none;
-    border-color: #8fc4dc;
+    border-color: #90b5a7;
 }
 
 .page-buttons {
@@ -194,8 +195,8 @@
     width: 36px;
     height: 36px;
 
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
 
     background: white;
     color: #31576b;
@@ -204,20 +205,21 @@
 }
 
 .page-buttons button:hover {
-    background: #e6f2fa;
+    background: #edf7f3;
 }
 
 .page-buttons button.active {
-    background: #5ba6cc;
+    background: #5f8f7b;
     color: white;
-    border-color: #5ba6cc;
+    border-color: #5f8f7b;
 }
 /* Import modal */
 
 .import-modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.35);
+    background: rgba(36, 57, 50, 0.34);
+    backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -227,11 +229,11 @@
 .import-modal {
     width: 100%;
     max-width: 420px;
-    background: #fff;
-    border: 1px solid #cfe3ef;
-    border-radius: 10px;
-    padding: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(95, 143, 123, 0.16);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 24px 70px rgba(40, 69, 60, 0.22);
 }
 
 .import-modal-header {
@@ -280,16 +282,16 @@
 
 .import-modal-actions button {
     padding: 8px 14px;
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
     background: white;
     color: #31576b;
     cursor: pointer;
 }
 
 .import-modal-actions button[type="submit"] {
-    background: #5ba6cc;
-    border-color: #5ba6cc;
+    background: #5f8f7b;
+    border-color: #5f8f7b;
     color: white;
 }
 
@@ -301,14 +303,14 @@
 .import-modal-form input[type="text"] {
     height: 38px;
     padding: 0 10px;
-    border: 1px solid #cfe3ef;
-    border-radius: 6px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
     color: #31576b;
 }
 
 .import-modal-form input[type="text"]:focus {
     outline: none;
-    border-color: #8fc4dc;
+    border-color: #90b5a7;
 }
 
 .import-modal-error {
