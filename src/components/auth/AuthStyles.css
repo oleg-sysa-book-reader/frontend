@@ -59,7 +59,8 @@
     font-size: 28px;
 }
 
-.auth-form input {
+.auth-form input,
+.auth-form select {
     width: 100%;
     padding: 12px 14px;
 
@@ -75,13 +76,23 @@
     outline: none;
 }
 
-.auth-form input:focus {
+.auth-form input:focus,
+.auth-form select:focus {
     border-color: white;
     background: rgba(255, 255, 255, 0.15);
 }
 
 .auth-form input::placeholder {
     color: rgba(255, 255, 255, 0.6);
+}
+
+.auth-form select {
+    cursor: pointer;
+}
+
+.auth-form select option {
+    background: darkolivegreen;
+    color: white;
 }
 
 .auth-form button {

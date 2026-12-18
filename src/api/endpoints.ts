@@ -16,8 +16,22 @@ export const ENDPOINTS = {
     getUserBooks: () =>
         `${API_BASE}/book`,
     logout: () => `${API_BASE}/auth/logout`,
-    googleAuth: (mode: "login" | "register") =>
-        `${API_BASE}/auth/google?mode=${mode}`,
+    googleAuth: (
+        mode: "login" | "register",
+        profile?: {
+            name: string;
+            primaryLanguage: string;
+            learningLanguage: string;
+        }
+    ) => {
+        const params = new URLSearchParams({ mode });
+        if (profile) {
+            params.set("name", profile.name);
+            params.set("primaryLanguage", profile.primaryLanguage);
+            params.set("learningLanguage", profile.learningLanguage);
+        }
+        return `${API_BASE}/auth/google?${params.toString()}`;
+    },
     uploadBook: () =>
         `${API_BASE}/book/`,
     connectNotifications: () =>
