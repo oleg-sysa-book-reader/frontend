@@ -1,0 +1,133 @@
+.word-details {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    color: #304b43;
+}
+
+.word-details-content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.word-details-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #31576b;
+    text-decoration: none;
+}
+
+.word-details-back:hover {
+    text-decoration: underline;
+}
+
+.word-details-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.word-details-title {
+    margin: 0;
+    font-size: 30px;
+}
+
+.word-details-pronunciation {
+    padding: 8px 14px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
+    background: #fff;
+    color: #31576b;
+    cursor: pointer;
+}
+
+.word-details-pronunciation:hover {
+    background: #f4faff;
+}
+
+.word-meanings {
+    display: grid;
+    gap: 16px;
+}
+
+.word-meaning {
+    padding: 20px;
+    border: 1px solid rgba(95, 143, 123, 0.16);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 26px rgba(77, 117, 103, 0.08);
+}
+
+.word-meaning h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.word-part-of-speech {
+    margin: 8px 0 0;
+    color: #58788a;
+    font-style: italic;
+}
+
+.word-detail-section {
+    margin-top: 20px;
+}
+
+.word-detail-section h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
+
+.word-detail-section ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.word-detail-section li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #edf7f3;
+}
+
+.word-details-message {
+    color: #31576b;
+}
+
+.word-details-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(95, 143, 123, 0.16);
+    flex-shrink: 0;
+}
+
+.word-details-pagination button {
+    padding: 8px 14px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 10px;
+    background: #fff;
+    color: #31576b;
+    cursor: pointer;
+}
+
+.word-details-pagination button:hover:not(:disabled) {
+    background: #f4faff;
+}
+
+.word-details-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

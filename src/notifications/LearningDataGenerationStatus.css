@@ -1,0 +1,30 @@
+.learning-data-generation-status {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 1px solid rgba(95, 143, 123, 0.18);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #4f7668;
+    box-shadow: 0 10px 30px rgba(77, 117, 103, 0.14);
+}
+
+.learning-data-generation-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #dcebe5;
+    border-top-color: #5f8f7b;
+    border-radius: 50%;
+    animation: learning-data-generation-spin 0.8s linear infinite;
+}
+
+@keyframes learning-data-generation-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

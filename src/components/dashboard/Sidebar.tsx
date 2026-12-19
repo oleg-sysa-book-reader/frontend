@@ -41,6 +41,15 @@ export default function Sidebar() {
                     Words
                 </NavLink>
 
+                <NavLink
+                    to="/dashboard/learning-mode"
+                    className={({ isActive }) =>
+                        `sidebar-item ${isActive ? "active" : ""}`
+                    }
+                >
+                    Learning mode
+                </NavLink>
+
                 <button onClick={handleLogout} className="sidebar-item">
                     Logout
                 </button>

@@ -8,18 +8,11 @@
     flex-direction: column;
 
     background:
-        radial-gradient(circle at 50% 35%,
-            rgba(100, 100, 105, 0.35),
-            transparent 55%),
-        radial-gradient(circle at 15% 80%,
-            rgba(70, 70, 75, 0.3),
-            transparent 45%),
-        radial-gradient(circle at 85% 70%,
-            rgba(80, 80, 85, 0.25),
-            transparent 50%),
-        #353539;
+        radial-gradient(circle at 82% 12%, rgba(171, 213, 199, 0.32), transparent 32%),
+        radial-gradient(circle at 12% 88%, rgba(245, 215, 181, 0.24), transparent 34%),
+        #edf5f2;
 
-    color: white;
+    color: #304b43;
 
     overflow: hidden;
 }
@@ -39,10 +32,23 @@
     box-sizing: border-box;
 }
 
+.main-layout-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+}
+
+.main-layout-body > .dashboard-sidebar {
+    height: 100%;
+    box-sizing: border-box;
+}
+
 .main-layout-logo {
     font-size: 28px;
     font-weight: 700;
     letter-spacing: -0.5px;
+    color: #3f6859;
 }
 
 .main-layout-content {
@@ -51,11 +57,15 @@
     flex: 1;
     min-height: 0;
 
-    padding: 0 40px;
+    padding: 0 40px 20px;
 
     box-sizing: border-box;
 
     overflow: hidden;
+}
+
+.main-layout-content .dashboard-page {
+    padding: 0;
 }
 
 .main-layout-content>* {

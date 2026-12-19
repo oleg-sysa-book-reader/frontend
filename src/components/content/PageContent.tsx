@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
     getPageContent,
@@ -11,56 +11,60 @@ import "./styles.css";
 
 interface PageContent {
     bookId: number;
+    onLoadingChange: (loading: boolean) => void;
 }
 
-export default function PageContent({ bookId }: PageContent) {
+
+export default function PageContent({ bookId, onLoadingChange }: PageContent) {
     const [content, setContent] = useState("");
     const [page, setPage] = useState(1);
     const [hasNextPage, setHasNextPage] = useState(true);
     const [loading, setLoading] = useState(false);
 
     const [popup, setPopup] = useState<{
-        text: string;
+        text: string | string[];
         word?: string;
         x: number;
         y: number;
     } | null>(null);
 
-    const loadPage = async (
-        pageNumber: number
+    const loadPage = useCallback(async (
+        pageNumber: number,
+        useBookmark: boolean
     ) => {
         try {
             setLoading(true);
-
+            onLoadingChange(true);
             const result = await getPageContent(
                 bookId,
-                pageNumber
+                pageNumber,
+                useBookmark
             );
 
-            setPage(pageNumber);
+            setPage(result.data.currentPageNumber);
             setHasNextPage(!result.data.isLastPage);
             setContent(result.data.content);
         }
         finally {
             setLoading(false);
+            onLoadingChange(false);
         }
-    };
+    }, [bookId, onLoadingChange]);
 
     useEffect(() => {
-        loadPage(page);
-    }, [page]);
+        void loadPage(page, true);
+    }, [loadPage, page]);
 
     const handleNext = async () => {
-        debugger;
         if (hasNextPage) {
-            await loadPage(page + 1);
+            await loadPage(page + 1, false);
             return;
         }
     };
 
     const handlePrevious = async () => {
         if (page > 1) {
-            await loadPage(page - 1);
+            await loadPage(page - 1, false);
         }
     };
 
@@ -71,8 +75,17 @@ export default function PageContent({ bookId }: PageContent) {
 
         if (word) {
             const loadWordTranslation = async () => {
+                const sentenceContainer =
+                    word.closest<HTMLElement>(".sentence");
+                const context =
+                    sentenceContainer
+                        ?.querySelector(".sentence-text")
+                        ?.textContent
+                        ?.trim() || "";
+
                 const result = await getWordTranslation(
-                    word.textContent || ""
+                    word.textContent || "",
+                    context
                 );
 
                 const rect = word.getBoundingClientRect();
@@ -94,6 +107,7 @@ export default function PageContent({ bookId }: PageContent) {
 
         if (button) {
             const loadSentenceTranslation = async () => {
+
                 const sentenceContainer =
                     target.closest<HTMLElement>(".sentence");
 
@@ -101,21 +115,17 @@ export default function PageContent({ bookId }: PageContent) {
                     return;
                 }
 
-                const sentenceId =
-                    sentenceContainer.dataset.sentenceId;
-
                 const sentence =
                     sentenceContainer
                         .querySelector(".sentence-text")
                         ?.textContent
                         ?.trim();
 
-                if (!sentenceId || !sentence) {
+                if (!sentence) {
                     return;
                 }
 
                 const result = await getSentenceTranslation(
-                    sentenceId,
                     sentence
                 );
 
@@ -144,14 +154,10 @@ export default function PageContent({ bookId }: PageContent) {
             await addWordToLearning(popup.word);
             setPopup(null);
         }
-        catch {
+        catch (error) {
+            console.error("Failed to add word to learning:", error);
         }
     };
-
-
-    if (!content) {
-        return <div>Loading...</div>
-    }
 
     return (
         <div
@@ -200,7 +206,20 @@ export default function PageContent({ bookId }: PageContent) {
                     }}
                     onClick={(e) => e.stopPropagation()}
                 >
-                    <span>{popup.text}</span>
+                    {Array.isArray(popup.text) ? (
+                        <div className="translation-options">
+                            {popup.text.map((translation, index) => (
+                                <span
+                                    key={`${translation}-${index}`}
+                                    className={index === 0 ? "primary-translation" : undefined}
+                                >
+                                    {translation}
+                                </span>
+                            ))}
+                        </div>
+                    ) : (
+                        <span>{popup.text}</span>
+                    )}
 
                     {popup.word && (
                         <button
@@ -213,5 +232,5 @@ export default function PageContent({ bookId }: PageContent) {
                 </div>
             )}
         </div>
-    );
+    )
 }

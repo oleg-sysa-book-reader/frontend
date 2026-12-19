@@ -3,7 +3,10 @@ import type { ApiResponse } from "./models/http";
 
 export async function Register(
     email: string,
-    password: string
+    password: string,
+    name: string,
+    primaryLanguage: string,
+    learningLanguage: string
 ): Promise<ApiResponse<string>> {
     const response = await fetch(
         ENDPOINTS.register(),
@@ -15,7 +18,10 @@ export async function Register(
             },
             body: JSON.stringify({
                 email,
-                password
+                password,
+                name,
+                primaryLanguage,
+                learningLanguage
             })
         }
     );
@@ -59,6 +65,13 @@ export async function Logout(): Promise<void> {
     }
 }
 
-export function googleAuth(mode: "login" | "register") {
-    window.location.href = ENDPOINTS.googleAuth(mode);
+export function googleAuth(
+    mode: "login" | "register",
+    profile?: {
+        name: string;
+        primaryLanguage: string;
+        learningLanguage: string;
+    }
+) {
+    window.location.href = ENDPOINTS.googleAuth(mode, profile);
 }

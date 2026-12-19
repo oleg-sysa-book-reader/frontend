@@ -4,7 +4,8 @@ import MainPage from "./components/main/MainPage";
 import Dashboard from "./components/dashboard/Dashboard";
 import BooksPage from "./components/book/BooksPage";
 import ProfilePage from "./components/profile/Profile";
-import WordsPage from "./components/Word/WordsPage";
+import WordsPage from "./components/learning/WordsPage";
+import WordDetailsPage from "./components/learning/WordDetailsPage";
 import ContentContainer from "./components/content/ContentContainer/ContentContainer";
 
 function App() {
@@ -17,6 +18,8 @@ function App() {
           <Route index element={<BooksPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="words" element={<WordsPage />} />
+          <Route path="words/:learningId" element={<WordDetailsPage />} />
+          <Route path="learning-mode" element={<WordDetailsPage learningMode />} />
         </Route>
         <Route
           path="/books/:bookId"

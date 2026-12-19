@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import type { BookModel } from "../../api/models/book";
 import BookStatus from "./BookStatus";
-import "./BookCard.css"
-import deleteIcon from "../../assets/delete_book.png"
+import "./BookCard.css";
+import deleteIcon from "../../assets/delete_book.png";
 import { deleteBook } from "../../api/ApiClient";
 
 interface BookCardProps {
@@ -14,7 +14,7 @@ interface BookCardProps {
 export default function BookCard({ book, status, onBooksChanged }: BookCardProps) {
     const navigate = useNavigate();
 
-    const delete_Book = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    const handleDeleteBook = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
         try {
             const response = await deleteBook(book.id);
@@ -51,7 +51,7 @@ export default function BookCard({ book, status, onBooksChanged }: BookCardProps
 
                     <BookStatus status={status} />
                     <span>
-                        <button onClick={delete_Book} className="delete-book-button">
+                        <button onClick={handleDeleteBook} className="delete-book-button">
                             <img src={deleteIcon} alt="Delete" />
                         </button>
                     </span>

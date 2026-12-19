@@ -6,7 +6,8 @@
     align-items: center;
     justify-content: center;
 
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(36, 57, 50, 0.34);
+    backdrop-filter: blur(10px);
 
     opacity: 0;
     visibility: hidden;
@@ -25,8 +26,10 @@
     width: 420px;
     padding: 24px;
 
-    background: white;
-    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(95, 143, 123, 0.16);
+    border-radius: 22px;
+    box-shadow: 0 24px 70px rgba(40, 69, 60, 0.22);
 
     opacity: 0;
     transform: translateY(-15px) scale(0.97);
@@ -69,8 +72,9 @@
 
 .add-book-modal input {
     padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    border: 1px solid #d8e6e1;
+    border-radius: 10px;
+    background: #f7fbf9;
 }
 
 .modal-actions {
