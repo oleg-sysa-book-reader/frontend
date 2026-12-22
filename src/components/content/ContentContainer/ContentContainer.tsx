@@ -1,11 +1,22 @@
 import { NavLink, useParams, } from "react-router-dom";
 import PageContent from "../PageContent";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useGlobalLoading } from "../../loading/GlobalLoadingContext";
 
 
 export default function ContentContainer() {
     const { bookId } = useParams();
     const [loading, setLoading] = useState(false);
+    const { startLoading } = useGlobalLoading();
+
+    useEffect(() => {
+        if (!loading) {
+            return;
+        }
+
+        return startLoading();
+    }, [loading, startLoading]);
+
     if (!bookId) {
         return <div>Book not found</div>;
     }
@@ -28,12 +39,6 @@ export default function ContentContainer() {
                 bookId={Number(bookId)}
                 onLoadingChange={setLoading}
             />
-
-            {loading && (
-                <div className="loading-overlay">
-                    <div className="spinner"></div>
-                </div>
-            )}
         </div>
     );
 }
