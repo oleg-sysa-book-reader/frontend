@@ -15,6 +15,8 @@ export const ENDPOINTS = {
         `${API_BASE}/auth/login`,
     getUserBooks: () =>
         `${API_BASE}/book`,
+    getUserInfo: () =>
+        `${API_BASE}/User/GetUserInfo`,
     logout: () => `${API_BASE}/auth/logout`,
     googleAuth: (
         mode: "login" | "register",
