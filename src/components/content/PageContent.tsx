@@ -103,10 +103,13 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
             return;
         }
 
-        const button = target.closest(".translate-button");
+        const button = target.closest<HTMLButtonElement>(".translate-button");
 
         if (button) {
             const loadSentenceTranslation = async () => {
+                if (button.disabled) {
+                    return;
+                }
 
                 const sentenceContainer =
                     target.closest<HTMLElement>(".sentence");
@@ -125,17 +128,29 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
                     return;
                 }
 
-                const result = await getSentenceTranslation(
-                    sentence
-                );
+                const originalContent = button.innerHTML;
+                button.disabled = true;
+                button.classList.add("is-loading");
+                button.setAttribute("aria-busy", "true");
+                button.innerHTML = '<span class="translate-button-spinner" aria-hidden="true"></span>';
 
-                const rect = button.getBoundingClientRect();
+                try {
+                    const result = await getSentenceTranslation(sentence);
+                    const rect = button.getBoundingClientRect();
 
-                setPopup({
-                    text: result.data,
-                    x: rect.left + rect.width / 2,
-                    y: rect.top - 10
-                });
+                    setPopup({
+                        text: result.data,
+                        x: rect.left + rect.width / 2,
+                        y: rect.top - 10
+                    });
+                } catch (error) {
+                    console.error("Failed to translate sentence:", error);
+                } finally {
+                    button.innerHTML = originalContent;
+                    button.classList.remove("is-loading");
+                    button.removeAttribute("aria-busy");
+                    button.disabled = false;
+                }
             };
 
             loadSentenceTranslation();
@@ -166,7 +181,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
         >
             <div
                 className={`reader-page ${loading ? "loading" : ""}`}
-                onClick={(e) => e.stopPropagation()}
+                onClick={() => setPopup(null)}
             >
                 <div
                     className="reader-content"

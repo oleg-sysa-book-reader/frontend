@@ -127,14 +127,11 @@
 
 span[data-word-id] {
     cursor: pointer;
-    text-decoration: underline;
-    text-decoration-style: solid;
-    text-underline-offset: 2px;
     transition: color 0.2s ease;
 }
 
 span[data-word-id]:hover {
-    color: #1976d2;
+    color: #e67e22;
 }
 
 .translation-popup {
@@ -174,47 +171,73 @@ span[data-word-id]:hover {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin-left: 12px;
-    width: 24px;
-    height: 24px;
+    margin-left: 6px;
+    width: 18px;
+    height: 18px;
     padding: 0;
-    /* padding: 6px 10px; */
+    vertical-align: middle;
+    line-height: 0;
 
-    border: 1px solid #d0d7de;
-    border-radius: 8px;
+    border: 1px solid rgba(95, 143, 123, 0.28);
+    border-radius: 6px;
 
-    background: linear-gradient(180deg, #ffffff, #f3f5f7);
-    color: #2563eb;
+    background: linear-gradient(180deg, #ffffff, #edf7f3);
+    color: #5f8f7b;
 
     cursor: pointer;
     transition: all .2s ease;
 
     box-shadow:
         0 1px 2px rgba(0, 0, 0, .08),
-        0 2px 6px rgba(37, 99, 235, .08);
+        0 2px 6px rgba(95, 143, 123, .12);
 }
 
-.translate-button:hover {
-    background: linear-gradient(180deg, #f8fbff, #eaf2ff);
-    color: #1d4ed8;
-    border-color: #93c5fd;
+.translate-button:hover:not(:disabled) {
+    background: linear-gradient(180deg, #f6fbf9, #dcebe5);
+    color: #3f6859;
+    border-color: #90b5a7;
 
     transform: translateY(-1px);
 
     box-shadow:
-        0 4px 12px rgba(37, 99, 235, .18);
+        0 4px 12px rgba(95, 143, 123, .18);
 }
 
-.translate-button:active {
+.translate-button:active:not(:disabled) {
     transform: translateY(0);
     box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
 }
 
 .translate-button svg {
-    width: 18px;
-    height: 18px;
+    width: 12px;
+    height: 12px;
     flex-shrink: 0;
+}
+
+.translate-button.is-loading {
+    cursor: wait;
+}
+
+.translate-button:disabled {
+    opacity: 0.8;
+}
+
+.translate-button-spinner {
+    width: 10px;
+    height: 10px;
+    box-sizing: border-box;
+
+    border: 2px solid rgba(95, 143, 123, 0.28);
+    border-top-color: #5f8f7b;
+    border-radius: 50%;
+
+    animation: translate-button-spin 0.7s linear infinite;
+}
+
+@keyframes translate-button-spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .learn-word-button {
