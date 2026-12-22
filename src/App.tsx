@@ -7,26 +7,29 @@ import ProfilePage from "./components/profile/Profile";
 import WordsPage from "./components/learning/WordsPage";
 import WordDetailsPage from "./components/learning/WordDetailsPage";
 import ContentContainer from "./components/content/ContentContainer/ContentContainer";
+import GlobalLoadingProvider from "./components/loading/GlobalLoadingProvider";
 
 function App() {
   return (
-    <Routes>
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<MainPage />} />
+    <GlobalLoadingProvider>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<MainPage />} />
 
-        <Route path="/dashboard" element={<Dashboard />}>
-          <Route index element={<BooksPage />} />
-          <Route path="profile" element={<ProfilePage />} />
-          <Route path="words" element={<WordsPage />} />
-          <Route path="words/:learningId" element={<WordDetailsPage />} />
-          <Route path="learning-mode" element={<WordDetailsPage learningMode />} />
+          <Route path="/dashboard" element={<Dashboard />}>
+            <Route index element={<BooksPage />} />
+            <Route path="profile" element={<ProfilePage />} />
+            <Route path="words" element={<WordsPage />} />
+            <Route path="words/:learningId" element={<WordDetailsPage />} />
+            <Route path="learning-mode" element={<WordDetailsPage learningMode />} />
+          </Route>
+          <Route
+            path="/books/:bookId"
+            element={<ContentContainer />}
+          />
         </Route>
-        <Route
-          path="/books/:bookId"
-          element={<ContentContainer />}
-        />
-      </Route>
-    </Routes>
+      </Routes>
+    </GlobalLoadingProvider>
   );
 }
 

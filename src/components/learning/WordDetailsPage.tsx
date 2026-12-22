@@ -6,6 +6,7 @@ import {
 } from "../../api/ApiClient";
 import type { WordLearningDetails } from "../../api/models/word";
 import "./WordDetailsPage.css";
+import { useGlobalLoading } from "../loading/GlobalLoadingContext";
 
 interface WordDetailsPageProps {
     learningMode?: boolean;
@@ -20,6 +21,7 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
     const [wordIndex, setWordIndex] = useState(0);
     const [wordCount, setWordCount] = useState<number | null>(null);
     const [pronunciationError, setPronunciationError] = useState<string | null>(null);
+    const { startLoading } = useGlobalLoading();
 
     useEffect(() => {
         let isCurrent = true;
@@ -27,6 +29,7 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
         setError(null);
         setIsLoading(true);
         setPronunciationError(null);
+        const finishLoading = startLoading();
 
         const request = learningMode && learningId === null
             ? getLearningModeWord(wordIndex)
@@ -37,6 +40,7 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
         if (!request) {
             setError("Invalid word learning ID.");
             setIsLoading(false);
+            finishLoading();
             return () => {
                 isCurrent = false;
             };
@@ -73,15 +77,17 @@ export default function WordDetailsPage({ learningMode = false }: WordDetailsPag
                 if (isCurrent) {
                     setIsLoading(false);
                 }
+                finishLoading();
             });
 
         return () => {
             isCurrent = false;
+            finishLoading();
             if (learningMode && "speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
         };
-    }, [learningId, learningMode, wordIndex]);
+    }, [learningId, learningMode, startLoading, wordIndex]);
 
     const handlePronunciation = () => {
         if (!details || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
