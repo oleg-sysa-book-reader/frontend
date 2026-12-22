@@ -2,6 +2,7 @@ import type { Word } from "../../api/models/word";
 import { useCallback, useEffect, useState } from "react";
 import {
     addNewWordToLearning,
+    deleteLearningWord,
     exportUserVocabulary,
     getUserVocabulary,
     importUserVocabulary
@@ -13,7 +14,7 @@ import {
     type ImportNotification
 } from "../../notifications/handlers/vocabularyImportHandler";
 import "./WordsList.css";
-import { Download, Plus, Upload } from "lucide-react";
+import { Download, Plus, Trash2, Upload } from "lucide-react";
 import { useGlobalLoading } from "../loading/GlobalLoadingContext";
 
 const DEFAULT_PAGE_NUMBER = 1;
@@ -50,6 +51,8 @@ export default function WordsList() {
     const [wordToAdd, setWordToAdd] = useState("");
     const [isAddingWord, setIsAddingWord] = useState(false);
     const [addWordError, setAddWordError] = useState<string | null>(null);
+    const [deletingLearningId, setDeletingLearningId] = useState<number | null>(null);
+    const [deleteError, setDeleteError] = useState<string | null>(null);
     const { startLoading } = useGlobalLoading();
     const loadWords = useCallback(async () => {
         const finishLoading = startLoading();
@@ -174,6 +177,31 @@ export default function WordsList() {
         }
     };
 
+    const handleDeleteLearningWord = async (learningId: number) => {
+        const finishLoading = startLoading();
+        setDeletingLearningId(learningId);
+        setDeleteError(null);
+
+        try {
+            const response = await deleteLearningWord(learningId);
+
+            if (!response.success) {
+                throw new Error(response.errorMessage || "Failed to delete learning word.");
+            }
+
+            await loadWords();
+        } catch (error) {
+            setDeleteError(
+                error instanceof Error
+                    ? error.message
+                    : "Failed to delete learning word."
+            );
+        } finally {
+            setDeletingLearningId(null);
+            finishLoading();
+        }
+    };
+
     return (
         <div className="words-list">
             <div className="words-toolbar">
@@ -196,21 +224,39 @@ export default function WordsList() {
                 <div className="grid-header">Translation</div>
                 <div className="grid-header">Example</div>
                 <div className="grid-header">Example translation</div>
+                <div className="grid-header grid-header-actions">Actions</div>
 
                 {words.map((word, index) => (
-                    <Link
-                        to={`/dashboard/words/${word.learningId}`}
+                    <div
                         className={`word-row ${index % 2 === 0 ? "even" : "odd"}`}
                         key={word.learningId}
                         data-learning-id={word.learningId}
                     >
-                        <div>{word.source}</div>
-                        <div>{word.translation}</div>
-                        <div>{word.example}</div>
-                        <div>{word.exampleTranslation}</div>
-                    </Link>
+                        <Link
+                            to={`/dashboard/words/${word.learningId}`}
+                            className="word-row-link"
+                        >
+                            <div>{word.source}</div>
+                            <div>{word.translation}</div>
+                            <div>{word.example}</div>
+                            <div>{word.exampleTranslation}</div>
+                        </Link>
+                        <button
+                            type="button"
+                            className="word-row-delete"
+                            onClick={() => handleDeleteLearningWord(word.learningId)}
+                            disabled={deletingLearningId === word.learningId}
+                            aria-label={`Delete ${word.source}`}
+                            title={`Delete ${word.source}`}
+                        >
+                            <Trash2 size={18} />
+                        </button>
+                    </div>
                 ))}
             </div>
+            {deleteError && (
+                <p className="words-delete-error" role="alert">{deleteError}</p>
+            )}
             <div className="pagination">
                 <div className="page-buttons">
                     <button

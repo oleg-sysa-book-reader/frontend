@@ -303,13 +303,13 @@ export async function importUserVocabulary(file: File): Promise<void> {
     saveExcelImportCorrelationId(correlationId);
 }
 
-export async function deleteWordFromVocabulary(wordId: number): Promise<ApiResponse<boolean>> {
-    const response = await apiFetch(ENDPOINTS.deleteWordFromVocabulary(wordId), {
+export async function deleteLearningWord(learningId: number): Promise<ApiResponse<boolean>> {
+    const response = await apiFetch(ENDPOINTS.deleteLearningWord(learningId), {
         method: "DELETE"
     });
 
     if (!response.ok) {
-        throw new Error("Failed to delete word");
+        throw new Error("Failed to delete learning word");
     }
 
     return await response.json();
