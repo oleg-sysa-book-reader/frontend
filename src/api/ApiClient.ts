@@ -10,6 +10,7 @@ import type { PagedResult } from "./models/paged-result";
 import type { PageContent } from "./models/page-content";
 import type { ApiResponse } from "./models/http";
 import type { LearningDataGenerationStatus } from "./models/learning-data-generation";
+import type { UserInfo } from "./models/user";
 import {
     clearLearningDataGenerationCorrelationId,
     notifyLearningDataGenerationFailed,
@@ -91,6 +92,16 @@ export async function getAllUserBooks(): Promise<ApiResponse<BookModel[]>> {
 
     if (!response.ok) {
         throw new Error("Failed to load books");
+    }
+
+    return await response.json();
+}
+
+export async function getUserInfo(): Promise<ApiResponse<UserInfo>> {
+    const response = await apiFetch(ENDPOINTS.getUserInfo());
+
+    if (!response.ok) {
+        throw new Error("Failed to load user info");
     }
 
     return await response.json();
