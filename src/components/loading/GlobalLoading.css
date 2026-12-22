@@ -1,0 +1,38 @@
+@keyframes global-loading-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.global-loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    background: rgba(237, 245, 242, 0.72);
+    backdrop-filter: blur(3px);
+}
+
+.global-loading-spinner {
+    width: 42px;
+    height: 42px;
+    box-sizing: border-box;
+
+    border: 4px solid rgba(95, 143, 123, 0.24);
+    border-top-color: #5f8f7b;
+    border-radius: 50%;
+
+    animation: global-loading-spin 0.75s linear infinite;
+}
+
+.global-loading-label {
+    color: #3f6859;
+    font-size: 15px;
+    font-weight: 600;
+}

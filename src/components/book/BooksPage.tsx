@@ -1,16 +1,20 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getAllUserBooks } from "../../api/ApiClient";
 import type { BookModel } from "../../api/models/book";
 import { NOTIFICATION_TYPES, useNotification } from "../../hooks/useNotifications";
 import "./BooksPage.css";
 import AddBookModal from "./AddBookModal";
 import BookCard from "./BookCard";
+import { useGlobalLoading } from "../loading/GlobalLoadingContext";
 
 export default function BooksPage() {
     const [books, setBooks] = useState<BookModel[]>([]);
     const [isAddBookModalOpen, setIsAddBookModalOpen] = useState(false);
     const bookStatuses = useNotification<Record<number, number>>(NOTIFICATION_TYPES.bookStatus) ?? {};
-    const loadBooks = async () => {
+    const { startLoading } = useGlobalLoading();
+    const loadBooks = useCallback(async () => {
+        const finishLoading = startLoading();
+
         try {
             const response = await getAllUserBooks();
 
@@ -19,12 +23,14 @@ export default function BooksPage() {
             }
         } catch (error) {
             console.error(error);
+        } finally {
+            finishLoading();
         }
-    };
+    }, [startLoading]);
 
     useEffect(() => {
-        loadBooks();
-    }, []);
+        void loadBooks();
+    }, [loadBooks]);
 
     return (
         <div className="books-page">

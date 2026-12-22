@@ -123,14 +123,14 @@
     border-color: #90b5a7;
 }
 
-.auth-form > button:nth-of-type(2) {
+.auth-form>button:nth-of-type(2) {
     border-color: #5f8f7b;
     background: #5f8f7b;
     color: white;
     box-shadow: 0 8px 20px rgba(80, 126, 108, 0.17);
 }
 
-.auth-form > button:nth-of-type(2):hover {
+.auth-form>button:nth-of-type(2):hover {
     background: #4f7d6b;
     color: white;
     transform: translateY(-1px);

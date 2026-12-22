@@ -14,6 +14,7 @@ import {
 } from "../../notifications/handlers/vocabularyImportHandler";
 import "./WordsList.css";
 import { Download, Plus, Upload } from "lucide-react";
+import { useGlobalLoading } from "../loading/GlobalLoadingContext";
 
 const DEFAULT_PAGE_NUMBER = 1;
 const DEFAULT_PAGE_SIZE = 10;
@@ -49,7 +50,10 @@ export default function WordsList() {
     const [wordToAdd, setWordToAdd] = useState("");
     const [isAddingWord, setIsAddingWord] = useState(false);
     const [addWordError, setAddWordError] = useState<string | null>(null);
+    const { startLoading } = useGlobalLoading();
     const loadWords = useCallback(async () => {
+        const finishLoading = startLoading();
+
         try {
             const response = await getUserVocabulary(pageNumber, pageSize);
 
@@ -59,8 +63,10 @@ export default function WordsList() {
             }
         } catch (error) {
             console.error(error);
+        } finally {
+            finishLoading();
         }
-    }, [pageNumber, pageSize]);
+    }, [pageNumber, pageSize, startLoading]);
 
     useEffect(() => {
         void loadWords();
