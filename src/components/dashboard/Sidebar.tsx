@@ -1,13 +1,22 @@
 import { NavLink } from "react-router-dom";
 import "./Dashboard.css";
 
-export default function Sidebar() {
+type SidebarProps = {
+    isOpen?: boolean;
+    onNavigate?: () => void;
+};
+
+export default function Sidebar({ isOpen = false, onNavigate }: SidebarProps) {
     return (
-        <aside className="dashboard-sidebar">
+        <aside
+            id="mobile-sidebar"
+            className={`dashboard-sidebar ${isOpen ? "open" : ""}`}
+        >
             <nav>
                 <NavLink
                     to="/dashboard"
                     end
+                    onClick={onNavigate}
                     className={({ isActive }) =>
                         `sidebar-item ${isActive ? "active" : ""}`
                     }
@@ -17,6 +26,7 @@ export default function Sidebar() {
 
                 <NavLink
                     to="/dashboard/profile"
+                    onClick={onNavigate}
                     className={({ isActive }) =>
                         `sidebar-item ${isActive ? "active" : ""}`
                     }
@@ -26,6 +36,7 @@ export default function Sidebar() {
 
                 <NavLink
                     to="/dashboard/words"
+                    onClick={onNavigate}
                     className={({ isActive }) =>
                         `sidebar-item ${isActive ? "active" : ""}`
                     }
@@ -35,6 +46,7 @@ export default function Sidebar() {
 
                 <NavLink
                     to="/dashboard/learning-mode"
+                    onClick={onNavigate}
                     className={({ isActive }) =>
                         `sidebar-item ${isActive ? "active" : ""}`
                     }

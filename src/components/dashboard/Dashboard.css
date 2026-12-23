@@ -25,6 +25,23 @@
     backdrop-filter: blur(14px);
 }
 
+@media (max-width: 768px) {
+    .dashboard-page {
+        height: auto;
+        min-height: 100%;
+    }
+
+    .dashboard-container {
+        height: auto;
+        min-height: calc(100vh - 72px);
+        overflow: visible;
+    }
+
+    .dashboard-content {
+        overflow: visible;
+    }
+}
+
 .dashboard-sidebar {
     width: 240px;
     flex-shrink: 0;
