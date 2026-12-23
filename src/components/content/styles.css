@@ -14,6 +14,7 @@
 
 .reader-page {
     width: min(820px, 100%);
+    min-width: min(320px, 100%);
     height: calc(100% - 60px);
 
     display: flex;

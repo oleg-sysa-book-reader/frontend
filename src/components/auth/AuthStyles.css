@@ -117,6 +117,13 @@
     transition: 0.2s;
 }
 
+.auth-form > button:not(.auth-form-close) {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .auth-form button:hover {
     background: #edf7f3;
     color: #3f6859;
@@ -146,11 +153,13 @@
     cursor: not-allowed;
 }
 
-.spinner {
+.auth-form .spinner {
     display: inline-block;
+    flex: 0 0 16px;
 
     width: 16px;
     height: 16px;
+    box-sizing: border-box;
 
     border: 2px solid #c7ddd5;
     border-top-color: #5f8f7b;
