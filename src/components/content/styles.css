@@ -13,7 +13,7 @@
 }
 
 .reader-page {
-    width: min(820px, 100%);
+    width: 100%;
     min-width: min(320px, 100%);
     height: calc(100% - 60px);
 
@@ -382,14 +382,35 @@ span[data-word-id]:hover {
         top: 12px;
         left: 12px;
 
-        padding: 8px 12px;
+        padding: 4px 0;
 
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        color: #3f6859;
         font-size: 13px;
+        font-weight: 700;
+        box-shadow: none;
+    }
+
+    .reader-back-link:hover {
+        background: transparent;
+        color: #2f5749;
+        transform: none;
+        box-shadow: none;
     }
 
     .translation-popup {
+        left: 50% !important;
+        top: 50% !important;
+
+        transform: translate(-50%, -50%) !important;
+
         max-width: calc(100vw - 24px);
+        max-height: calc(100vh - 24px);
         box-sizing: border-box;
+
+        overflow-y: auto;
     }
 
     .translate-button {

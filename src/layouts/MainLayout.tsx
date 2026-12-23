@@ -13,6 +13,7 @@ export default function MainLayout() {
     const { pathname } = useLocation();
     const isLandingPage = pathname === "/";
     const isDashboardPage = pathname.startsWith("/dashboard");
+    const isReaderPage = pathname.startsWith("/books/");
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -22,7 +23,7 @@ export default function MainLayout() {
     return (
         <NotificationsProvider>
             <div
-                className={`main-layout ${isLandingPage ? "is-landing" : ""} ${isDashboardPage ? "is-dashboard" : ""}`}
+                className={`main-layout ${isLandingPage ? "is-landing" : ""} ${isDashboardPage ? "is-dashboard" : ""} ${isReaderPage ? "is-reader" : ""}`}
             >
                 <header className="main-layout-header">
                     <div className="main-layout-header-left">
