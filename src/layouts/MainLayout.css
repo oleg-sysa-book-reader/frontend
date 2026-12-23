@@ -108,6 +108,14 @@
 }
 
 @media (max-width: 768px) {
+    .main-layout.is-reader .main-layout-header {
+        display: none;
+    }
+
+    .main-layout.is-reader .main-layout-body {
+        height: 100%;
+    }
+
     .main-layout.is-dashboard {
         height: auto;
         min-height: 100vh;
