@@ -4,6 +4,7 @@ import Sidebar from "../components/dashboard/Sidebar";
 import ExcelImportStatus from "../notifications/ExcelImportStatus";
 import ExcelImportToast from "../notifications/ExcelImportToast";
 import LearningDataGenerationStatus from "../notifications/LearningDataGenerationStatus";
+import UserMenu from "../components/dashboard/UserMenu";
 import "./MainLayout.css";
 
 export default function MainLayout() {
@@ -17,6 +18,7 @@ export default function MainLayout() {
                     <div className="main-layout-logo">
                         BooklyWorld
                     </div>
+                    {!isLandingPage && <UserMenu />}
                 </header>
 
                 <div className="main-layout-body">
