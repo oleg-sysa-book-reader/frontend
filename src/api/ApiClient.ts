@@ -120,11 +120,9 @@ export async function deleteBook(bookId: number): Promise<ApiResponse<boolean>> 
     return await response.json();
 }
 
-export async function uploadBook(file: File, title: string, author: string) {
+export async function uploadBook(file: File) {
     const formData = new FormData();
     formData.append("File", file);
-    formData.append("Title", title);
-    formData.append("Author", author);
 
     const response = await apiFetch(ENDPOINTS.uploadBook(), {
         method: "POST",

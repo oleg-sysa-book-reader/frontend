@@ -13,8 +13,6 @@ export default function AddBookModal({
     onClose,
     onBookAdded
 }: AddBookModalProps) {
-    const [title, setTitle] = useState("");
-    const [author, setAuthor] = useState("");
     const [file, setFile] = useState<File | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
@@ -27,7 +25,7 @@ export default function AddBookModal({
 
         try {
             setIsLoading(true);
-            await uploadBook(file, title, author);
+            await uploadBook(file);
             onBookAdded();
             onClose();
         } catch {
@@ -59,20 +57,6 @@ export default function AddBookModal({
                 </div>
 
                 <form onSubmit={handleSubmit}>
-                    <input
-                        type="text"
-                        placeholder="Book title"
-                        value={title}
-                        onChange={(e) => setTitle(e.target.value)}
-                    />
-
-                    <input
-                        type="text"
-                        placeholder="Author"
-                        value={author}
-                        onChange={(e) => setAuthor(e.target.value)}
-                    />
-
                     <input
                         type="file"
                         accept=".epub,.pdf"
