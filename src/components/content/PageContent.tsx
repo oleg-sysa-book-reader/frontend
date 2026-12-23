@@ -74,6 +74,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
         const word = target.closest("[data-word-id]");
 
         if (word) {
+            e.stopPropagation();
             const loadWordTranslation = async () => {
                 const sentenceContainer =
                     word.closest<HTMLElement>(".sentence");
@@ -106,6 +107,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
         const button = target.closest<HTMLButtonElement>(".translate-button");
 
         if (button) {
+            e.stopPropagation();
             const loadSentenceTranslation = async () => {
                 if (button.disabled) {
                     return;
