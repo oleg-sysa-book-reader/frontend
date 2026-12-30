@@ -61,6 +61,25 @@
     gap: 8px;
 }
 
+.sidebar-continue-reading {
+    margin-top: 18px;
+}
+
+.sidebar-continue-reading:disabled {
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+}
+
+.sidebar-continue-error {
+    margin-top: 8px;
+    padding: 0 15px;
+
+    color: #ffc3a6;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
 .sidebar-item {
     width: 100%;
     border: none;

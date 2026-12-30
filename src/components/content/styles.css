@@ -6,16 +6,27 @@
     justify-content: center;
     align-items: center;
 
-    padding: 30px 20px;
+    padding: 20px 20px 30px;
 
     box-sizing: border-box;
     overflow: hidden;
 }
 
+.reader.has-sentence-translation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-content: stretch;
+    justify-content: stretch;
+    gap: 18px;
+
+    padding: 20px 20px 30px;
+}
+
 .reader-page {
     width: 100%;
     min-width: min(320px, 100%);
-    height: calc(100% - 60px);
+    height: 100%;
 
     display: flex;
     flex-direction: column;
@@ -30,6 +41,11 @@
     overflow: hidden;
 
     box-sizing: border-box;
+}
+
+.reader.has-sentence-translation .reader-page {
+    height: 100%;
+    min-height: 0;
 }
 
 .reader-page.loading {
@@ -47,10 +63,81 @@
     box-sizing: border-box;
 
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 14px;
+    font-size: 20px;
     line-height: 1.7;
 
     color: #304b43;
+}
+
+.sentence-translation-block {
+    position: relative;
+    width: auto;
+    padding: 16px 18px;
+
+    border: 1px solid rgba(95, 143, 123, 0.24);
+    border-left: 4px solid #5f8f7b;
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #f4faf7, #edf7f3);
+    color: #304b43;
+
+    line-height: 1.55;
+}
+
+.sentence-translation-label {
+    margin-bottom: 8px;
+    padding-right: 36px;
+
+    color: #5f8f7b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.sentence-translation-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: #63756f;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.sentence-translation-close:hover {
+    background: rgba(95, 143, 123, 0.12);
+    color: #304b43;
+}
+
+.sentence-translation-close:focus-visible {
+    outline: 3px solid rgba(55, 153, 201, 0.3);
+    outline-offset: 2px;
+}
+
+.sentence-translation-original {
+    margin-bottom: 8px;
+    color: #63756f;
+    font-size: 14px;
+}
+
+.sentence-translation-text {
+    color: #304b43;
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .reader-pagination {
@@ -303,36 +390,6 @@ span[data-word-id]:hover {
     position: relative;
 }
 
-.reader-back-link {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 16px;
-    border: 1px solid rgba(239, 111, 50, 0.22);
-    border-radius: 999px;
-    background: linear-gradient(135deg, #ef7036, #ff9d58);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 8px 22px rgba(229, 105, 50, 0.24);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-}
-
-.reader-back-link:hover {
-    background: linear-gradient(135deg, #df5b28, #f58c49);
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(229, 105, 50, 0.32);
-}
-
-.reader-back-link:focus-visible {
-    outline: 3px solid rgba(55, 153, 201, 0.3);
-    outline-offset: 3px;
-}
-
 @keyframes spin {
     to {
         transform: rotate(360deg);
@@ -341,7 +398,12 @@ span[data-word-id]:hover {
 
 @media (max-width: 768px) {
     .reader {
-        padding: 64px 12px 12px;
+        padding: 12px;
+    }
+
+    .reader.has-sentence-translation {
+        gap: 12px;
+        padding: 12px 12px;
     }
 
     .reader-page {
@@ -361,6 +423,10 @@ span[data-word-id]:hover {
         -webkit-overflow-scrolling: touch;
     }
 
+    .sentence-translation-block {
+        padding: 12px 14px;
+    }
+
     .reader-pagination {
         height: 56px;
         gap: 18px;
@@ -376,28 +442,6 @@ span[data-word-id]:hover {
     .reader-pagination span {
         min-width: 72px;
         font-size: 14px;
-    }
-
-    .reader-back-link {
-        top: 12px;
-        left: 12px;
-
-        padding: 4px 0;
-
-        border: none;
-        border-radius: 0;
-        background: transparent;
-        color: #3f6859;
-        font-size: 13px;
-        font-weight: 700;
-        box-shadow: none;
-    }
-
-    .reader-back-link:hover {
-        background: transparent;
-        color: #2f5749;
-        transform: none;
-        box-shadow: none;
     }
 
     .translation-popup {
@@ -454,7 +498,4 @@ span[data-word-id]:hover {
         min-width: 64px;
     }
 
-    .reader-back-link {
-        left: 8px;
-    }
 }

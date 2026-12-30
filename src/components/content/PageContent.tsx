@@ -6,6 +6,7 @@ import {
     getSentenceTranslation,
     addWordToLearning
 } from "../../api/ApiClient";
+import { setLastReadBookId } from "../../api/lastReadBook";
 
 import "./styles.css";
 
@@ -20,6 +21,10 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
     const [page, setPage] = useState(1);
     const [hasNextPage, setHasNextPage] = useState(true);
     const [loading, setLoading] = useState(false);
+    const [sentenceTranslation, setSentenceTranslation] = useState<{
+        original: string;
+        text: string;
+    } | null>(null);
 
     const [popup, setPopup] = useState<{
         text: string | string[];
@@ -34,6 +39,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
     ) => {
         try {
             setLoading(true);
+            setSentenceTranslation(null);
             onLoadingChange(true);
             const result = await getPageContent(
                 bookId,
@@ -44,6 +50,7 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
             setPage(result.data.currentPageNumber);
             setHasNextPage(!result.data.isLastPage);
             setContent(result.data.content);
+            setLastReadBookId(bookId);
         }
         finally {
             setLoading(false);
@@ -138,12 +145,9 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
 
                 try {
                     const result = await getSentenceTranslation(sentence);
-                    const rect = button.getBoundingClientRect();
-
-                    setPopup({
-                        text: result.data,
-                        x: rect.left + rect.width / 2,
-                        y: rect.top - 10
+                    setSentenceTranslation({
+                        original: sentence,
+                        text: result.data
                     });
                 } catch (error) {
                     console.error("Failed to translate sentence:", error);
@@ -178,9 +182,34 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
 
     return (
         <div
-            className="reader"
+            className={`reader ${sentenceTranslation ? "has-sentence-translation" : ""}`}
             onClick={() => setPopup(null)}
         >
+            {sentenceTranslation && (
+                <div
+                    className="sentence-translation-block"
+                    role="status"
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    <button
+                        type="button"
+                        className="sentence-translation-close"
+                        aria-label="Close sentence translation"
+                        onClick={() => setSentenceTranslation(null)}
+                    >
+                        &times;
+                    </button>
+                    <div className="sentence-translation-label">
+                        Sentence translation
+                    </div>
+                    <div className="sentence-translation-original">
+                        {sentenceTranslation.original}
+                    </div>
+                    <div className="sentence-translation-text">
+                        {sentenceTranslation.text}
+                    </div>
+                </div>
+            )}
             <div
                 className={`reader-page ${loading ? "loading" : ""}`}
                 onClick={() => setPopup(null)}
@@ -188,8 +217,12 @@ export default function PageContent({ bookId, onLoadingChange }: PageContent) {
                 <div
                     className="reader-content"
                     onClick={handleClick}
-                    dangerouslySetInnerHTML={{ __html: content }}
-                />
+                >
+                    <div
+                        className="reader-text"
+                        dangerouslySetInnerHTML={{ __html: content }}
+                    />
+                </div>
 
                 <div className="reader-pagination">
                     <button
